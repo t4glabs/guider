@@ -1,14 +1,12 @@
-version: '3.1'
-
 services:
   db:
-    image: postgres
+    image: postgres:16-bookworm
     restart: always
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"  # only reachable from this server
     volumes:
       - ./db:/var/lib/postgresql/data
