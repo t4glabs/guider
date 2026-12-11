@@ -7,31 +7,29 @@
 {% endblock %}
 
 {% block content %}
-    {% block nav %}{% endblock %}
-    <div class="container mb-5">
-        <div class="row">
-            <div class="col-md-12" id="guidelines-content">
-            </div>
+    <div class="g-page">
+        <div class="g-page-head">
+            <h1>{{ assessment.name }}</h1>
+            <p>Please read the instructions before you begin.</p>
         </div>
-        <hr>
-        <form class="container my-5" method="get"
+        <div class="g-panel">
+            <div id="guidelines-content" class="g-guidelines"></div>
+        </div>
+        <form class="g-panel g-consent" method="get"
               action="{% url 'assessment' assessment_id=assessment.id response_id=-1 %}">
-            <p class="text-black">Do you consent for the following</p>
-            {% for consent in assessment.consents %}
-                <div class="row" style="padding-left: 5px;">
-                    <div class="col-12">
+            {% if assessment.consents %}
+                <h2>Before you start, please confirm:</h2>
+                {% for consent in assessment.consents %}
+                    <label class="g-check" for="accept-{{ forloop.counter }}">
                         <input id="accept-{{ forloop.counter }}" type="checkbox" required>
-                        <label for="accept-{{ forloop.counter }}">{{ consent }}</label>
-                    </div>
-                </div>
-            {% endfor %}
-            <div class="row my-4 mb-5">
-                <div class="col-3"></div>
-                <div class="col-6">
-                    <input type="submit" href="" class="btn btn-outline-primary float-right" value="Start Assessment">
-                </div>
-                <div class="col-3"></div>
-            </div>
+                        <span>{{ consent }}</span>
+                    </label>
+                {% endfor %}
+            {% endif %}
+            <button type="submit" class="g-btn">
+                Start assessment
+                <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M512 170l342 342-342 342-60-60 238-240h-520v-84h520l-238-240z"></path></svg>
+            </button>
         </form>
     </div>
     <div hidden id="guidelines">
@@ -52,7 +50,7 @@
 
     <script>
         editormd.markdownToHTML("guidelines-content", {
-            markdown: $("#guidelines").text(),
+            markdown: $("#guidelines").text().trim(),  // trim: template indentation made the first line a code block
             htmlDecode: "style,script,iframe",
             path: "{% static  'mdeditor/js/lib' %}" + "/",
             width: "100%",

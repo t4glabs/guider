@@ -1,0 +1,606 @@
+/*
+ * Shared look for all pages (Dec 2026 polish).
+ * Loaded last in base.html, so it refines the older page styles without
+ * changing page structure or the assessment flow.
+ */
+:root {
+    --g-navy: #0b2230;
+    --g-teal: #0b8596;
+    --g-teal-dark: #086d7b;
+    --g-teal-soft: #e7f5f7;
+    --g-ink: #1d2a35;
+    --g-muted: #5f6f7c;
+    --g-border: #dde4ea;
+    --g-bg: #f5f7f9;
+    --g-radius: 12px;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Buttons ---------- */
+.g-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--g-teal);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+
+.g-btn:hover,
+.g-btn:focus {
+    background: var(--g-teal-dark);
+    color: #fff;
+    text-decoration: none;
+}
+
+.g-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(15, 159, 177, .3);
+}
+
+.g-btn svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    transition: transform .15s ease;
+}
+
+.g-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* ---------- Header (home, assessments, guidelines) ---------- */
+.header-nav {
+    max-width: 1100px;
+    padding-top: 0;
+}
+
+.g-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--g-navy);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    text-decoration: none;
+}
+
+.g-brand:hover {
+    color: var(--g-navy);
+    text-decoration: none;
+}
+
+.g-brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--g-navy) url(../fav/android-chrome-192x192.png) center / cover;
+    flex: 0 0 auto;
+}
+
+.g-navlink {
+    color: var(--g-muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.g-navlink:hover {
+    color: var(--g-teal-dark);
+    text-decoration: none;
+}
+
+/* ---------- Language switcher (drives Google Translate) ---------- */
+.g-lang {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .6rem .35rem .75rem;
+    background: #fff;
+    border: 1px solid var(--g-border);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(11, 34, 48, .12);
+    font-size: .9rem;
+    line-height: 1;
+}
+
+.g-lang:focus-within {
+    box-shadow: 0 0 0 3px rgba(15, 159, 177, .3);
+}
+
+.g-lang svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--g-muted);
+    flex: 0 0 auto;
+}
+
+.g-lang select {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    padding: .2rem 1.1rem .2rem .1rem;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235f6f7c' d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E") no-repeat right center / 14px;
+    color: var(--g-ink);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.g-lang select:focus {
+    outline: none;
+}
+
+/* Google's own widget stays in the page (it does the translating) but out of sight */
+#google_translate_element {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Hide Google's top bar, tooltips and hover highlights */
+.goog-te-banner-frame,
+iframe.skiptranslate,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-yAWNEb-L7lbkb {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+.goog-text-highlight,
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Simple pages (assessments list, guidelines) ---------- */
+.g-page {
+    max-width: 1100px;
+    min-height: calc(100vh - 96px); /* keeps the footer at the bottom on short pages */
+    margin: 0 auto;
+    padding: 120px 24px 64px;
+    color: var(--g-ink);
+}
+
+.g-page-head {
+    margin-bottom: 2rem;
+}
+
+.g-page-head h1 {
+    color: var(--g-navy);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+}
+
+.g-page-head p {
+    color: var(--g-muted);
+    font-size: 1.05rem;
+}
+
+.g-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.g-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--g-border);
+    border-radius: var(--g-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(11, 34, 48, .05);
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.g-card:hover {
+    box-shadow: 0 10px 28px rgba(11, 34, 48, .12);
+    transform: translateY(-2px);
+}
+
+.g-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.g-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .6rem;
+    padding: 20px 22px 22px;
+}
+
+.g-card-body h2 {
+    color: var(--g-ink);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.g-card-body p {
+    color: var(--g-muted);
+    font-size: .98rem;
+    line-height: 1.55;
+}
+
+.g-card-body .g-btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.g-panel {
+    background: #fff;
+    border: 1px solid var(--g-border);
+    border-radius: var(--g-radius);
+    padding: 32px 36px;
+    box-shadow: 0 2px 8px rgba(11, 34, 48, .05);
+}
+
+.g-panel + .g-panel {
+    margin-top: 24px;
+}
+
+.g-consent h2 {
+    color: var(--g-ink);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.g-check {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    margin-bottom: .75rem;
+    color: var(--g-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.g-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: .2rem;
+    flex: 0 0 auto;
+    accent-color: var(--g-teal);
+}
+
+.g-consent .g-btn {
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    .g-page {
+        padding: 104px 16px 48px;
+    }
+
+    .g-panel {
+        padding: 22px 18px;
+    }
+
+    .g-page-head h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media print {
+    .g-lang {
+        display: none !important;
+    }
+}
+
+/* ---------- Home ---------- */
+.home-text {
+    background-color: var(--g-navy) !important;
+    font-weight: 700;
+}
+
+.home-text01 {
+    color: var(--g-muted);
+    font-size: 1.05rem;
+}
+
+.footer-footer {
+    background-image: none;
+    background-color: var(--g-navy);
+}
+
+/* ---------- Question pages ---------- */
+.g-assess {
+    min-height: 100vh;
+}
+
+.g-side {
+    background: var(--g-navy) url(../home/hero_bg.png) center / cover;
+}
+
+.g-side-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 20px 24px;
+    padding: .5rem 1rem .5rem .6rem;
+    border-radius: 999px;
+    background: rgba(11, 34, 48, .55);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.g-side-brand:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.g-side-brand .g-brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .7);
+}
+
+.g-mobile-brand {
+    display: block;
+    padding: 14px 20px 0;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-decoration: none;
+}
+
+.g-mobile-brand:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.caret-container {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.caret-container::-webkit-scrollbar {
+    display: none;
+}
+
+.caret-nav {
+    opacity: .5;
+    white-space: nowrap;
+}
+
+.caret-nav.is-done {
+    opacity: .8;
+}
+
+.caret-nav.is-current {
+    opacity: 1;
+}
+
+.caret-nav.is-current p {
+    display: inline-block;
+    padding-bottom: 2px;
+    border-bottom: 2px solid #10bed2;
+}
+
+.g-assess-intro {
+    padding: 2.25rem 3rem 2.5rem;
+    color: #fff;
+}
+
+.g-assess-intro h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+.g-assess-intro p {
+    max-width: 820px;
+    color: rgba(255, 255, 255, .82);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.g-assess-intro .error-banner {
+    max-width: none;
+    margin: 0 -3rem 1.75rem;
+    padding: 1rem 3rem;
+    color: #ffd7d7;
+    background: rgba(248, 73, 74, .18);
+    border-bottom: 1px solid rgba(248, 73, 74, .6);
+}
+
+.g-assess-form {
+    color: var(--g-ink);
+}
+
+.g-q {
+    padding: 2.5rem 3rem;
+    border-bottom: 1px solid var(--g-border);
+}
+
+.g-qnum {
+    margin-bottom: .4rem;
+    color: var(--g-teal-dark);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.g-qtitle {
+    margin-bottom: 1.1rem;
+    color: var(--g-ink);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.g-qhint {
+    margin: -.4rem 0 .6rem;
+    color: var(--g-muted);
+    font-size: .9rem;
+}
+
+.g-q .form-control {
+    padding: .85rem 1rem;
+    border-color: var(--g-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    height: auto;
+}
+
+.g-q .form-control:focus {
+    border-color: var(--g-teal);
+    box-shadow: 0 0 0 3px rgba(11, 133, 150, .18);
+}
+
+.choice-item {
+    background: #fff;
+    border: 1px solid var(--g-border) !important;
+    border-radius: 10px;
+    padding-left: 16px;
+    color: var(--g-ink);
+    font-size: 1rem;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.choice-item:hover {
+    background: #fafdfe;
+    border-color: var(--g-teal) !important;
+}
+
+.choice-item:has(input:checked) {
+    background: var(--g-teal-soft);
+    border-color: var(--g-teal) !important;
+    box-shadow: inset 0 0 0 1px var(--g-teal);
+}
+
+.choice-item label {
+    margin: 0;
+    padding: .9rem 1rem .9rem 34px;
+    line-height: 1.45;
+}
+
+.choice-item label::before {
+    border: 2px solid #b6c2cc;
+}
+
+.choice-item input[type="radio"]:checked + label::before {
+    background-color: var(--g-teal);
+    border-color: var(--g-teal);
+    box-shadow: inset 0 0 0 3px #fff;
+}
+
+.choice-item input[type="checkbox"]:checked + label::before {
+    background-color: var(--g-teal);
+    border-color: var(--g-teal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.choice-item input:focus-visible + label::before {
+    outline: 3px solid rgba(11, 133, 150, .35);
+    outline-offset: 2px;
+}
+
+.info-container {
+    margin-top: -.5rem;
+}
+
+.info-container .info-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1.5px solid var(--g-teal);
+    background: #fff;
+    color: var(--g-teal-dark);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.info-container .info-button:hover,
+.info-container .info-button:focus {
+    background: var(--g-teal);
+    color: #fff;
+    outline: none;
+}
+
+.info-container .info-text {
+    padding: .55rem .85rem;
+    border-left: 3px solid var(--g-teal);
+    border-radius: 6px;
+    background: var(--g-bg);
+    color: var(--g-muted);
+}
+
+.g-assess-actions {
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 1rem 4.5rem;
+}
+
+@media (max-width: 991px) {
+    .caret-container {
+        grid-template-columns: none !important;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        grid-column-gap: 28px;
+        padding-right: 20px;
+    }
+
+    .g-assess-intro {
+        padding: 1.5rem 1.25rem 1.75rem;
+    }
+
+    .g-assess-intro h1 {
+        font-size: 1.7rem;
+    }
+
+    .g-assess-intro .error-banner {
+        margin: 0 -1.25rem 1.25rem;
+        padding: .9rem 1.25rem;
+    }
+
+    .g-q {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .g-qtitle {
+        font-size: 1.2rem;
+    }
+}

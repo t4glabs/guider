@@ -8,15 +8,17 @@
 {% block content %}
     {% block nav %}{% endblock %}
 
-    <div class="row">
-        <div class="col-lg-3 col-sm-1 gradient-background">
-            <h3 class="m-3 text-uppercase text-bold text-center text-white">Guider</h3>
+    <div class="row m-0 g-assess">
+        <div class="col-lg-3 d-none d-lg-block p-0 g-side">
+            <a href="{% url 'home' %}" class="g-side-brand"><span class="g-brand-mark" aria-hidden="true"></span>Guider</a>
         </div>
-        <div class="col-lg-9 col-sm-11 p-lg-0">
+        <div class="col-12 col-lg-9 p-0">
             <div class="w-100 bg-primary-500">
+                <a href="{% url 'home' %}" class="g-mobile-brand d-lg-none">Guider</a>
                 <div class="w-100 caret-container" style="grid-template-columns: repeat({{ num_titles }}, 1fr)">
                     {% for title in titles %}
-                        <div class="caret-nav">
+                        <div class="caret-nav{% if forloop.counter0 == page_index %} is-current{% elif forloop.counter0 < page_index %} is-done{% endif %}"
+                             {% if forloop.counter0 == page_index %}aria-current="step"{% endif %}>
                             <p class="text-white m-0 text-bold">{{ title }}</p>
                         </div>
                     {% endfor %}
@@ -24,38 +26,39 @@
                         <p class="text-white m-0 text-bold">Results</p>
                     </div>
                 </div>
-                <div class="py-5 {% if error %}pt-0{% endif %} text-white">
+                <div class="g-assess-intro{% if error %} pt-0{% endif %}">
                     {% if error %}
-                        <p class="error-banner p-5 py-4 mb-4">{{ error }}</p>
+                        <p class="error-banner">{{ error }}</p>
                     {% endif %}
-                    <h1 class="px-5">{{ page_title }}</h1>
-                    <p class="px-5">{{ description }}</p>
+                    <h1>{{ page_title }}</h1>
+                    <p>{{ description }}</p>
                 </div>
             </div>
-            <form class="bg-white w-100 text-gray small" action="" method="post">
+            <form class="bg-white w-100 g-assess-form" action="" method="post">
                 {% csrf_token %}
                 {% for question in questions %}
-                    <div class="border-bottom p-5">
-                        <p class="mb-4">Question {{ forloop.counter }} </p>
-                        <h3 class="mb-4">{{ question.question_text }}</h3>
+                    <div class="g-q">
+                        <p class="g-qnum">Question {{ forloop.counter }}</p>
+                        <h3 class="g-qtitle">{{ question.question_text }}</h3>
                         {% if question.info %}
                             <div class="info-container">
-                                <i class="info-button" tabindex="0">i</i>
+                                <i class="info-button" tabindex="0" aria-label="More information">i</i>
                                 <p class="info-text">{{ question.info }}</p>
                             </div>
                         {% endif %}
 
                         {% if question.category == "sa" or question.category == "la" %}
-                            <input type="text" name="{{ question.id }}" class="form-control p-3" required>
+                            <input type="text" name="{{ question.id }}" class="form-control" required>
                         {% elif question.category == "tf" %}
                             <!-- Structure for true/false -->
-                            <div class="choice-item p-3 border my-2">
+                            <div class="choice-item border my-2">
                                 <input type="checkbox" id="option-true-{{ question.id }}" name="{{ question.id }}"
                                        value="true">
                                 <label for="option-true-{{ question.id }}">Yes</label>
                             </div>
                         {% else %}
                             <!-- Combined structure for 'ss' and 'ms' -->
+                            {% if question.category == 'ms' %}<p class="g-qhint">Select all that apply</p>{% endif %}
                             <ul class="choice-list">
                                 {% for option in question.options_set.all %}
                                     <li class="choice-item border my-2">
@@ -73,8 +76,11 @@
                         {% endif %}
                     </div>
                 {% endfor %}
-                <div class="d-flex w-100 justify-content-center align-items-center">
-                    <button type="submit" class="button my-5 px-5 py-3 text-white bg-blue-500">Submit</button>
+                <div class="g-assess-actions">
+                    <button type="submit" class="g-btn">
+                        {% if page_index|add:2 == num_titles %}See my results{% else %}Next{% endif %}
+                        <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M512 170l342 342-342 342-60-60 238-240h-520v-84h520l-238-240z"></path></svg>
+                    </button>
                 </div>
             </form>
         </div>
